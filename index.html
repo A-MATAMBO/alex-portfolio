@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Alex Matambo – professional web developer, system builder, and ICT student from Malawi. Explore portfolio, projects, and artwork.">
+    <meta name="keywords" content="Alex Matambo, web developer, Malawi, portfolio, hospital system, chatbot">
+    <meta name="author" content="Alex Matambo">
+    <meta property="og:title" content="Alex Matambo | Developer Portfolio">
+    <meta property="og:description" content="Building smart digital systems from Malawi 🇲🇼">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="alex_image.jpg">
+    <title>Alex Matambo | Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+<!-- SEARCH MODAL -->
+<div id="searchBox" class="search-box">
+    <input type="text" id="searchModalInput" placeholder="Search: about, projects, artwork, contact">
+    <button onclick="searchSite()">Search</button>
+    <span class="close-btn" onclick="closeSearch()">✖</span>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/265993428858" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- AI CHATBOT (ChatGPTlex) -->
+<div class="chatbot-container">
+    <div class="chatbot-toggle" onclick="toggleChat()" aria-label="Open chatbot">
+        <i class="fas fa-comments"></i>
+    </div>
+    <div class="chatbot-box" id="chatbotBox">
+        <div class="chatbot-header">
+            <span>🤖 ChatGPTlex</span>
+            <div>
+                <span onclick="deleteChatMessages()" style="cursor:pointer; margin-right:12px;" title="Clear chat">🗑️</span>
+                <span onclick="toggleChat()" style="cursor:pointer;" title="Close">✖</span>
+            </div>
+        </div>
+        <div class="chatbot-body" id="chatMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask ChatGPTlex anything..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+            <button class="mic-btn" onclick="startVoiceInput()" aria-label="Voice input"><i class="fas fa-microphone"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+    <h2 class="logo">Alex</h2>
+    <div class="nav-right">
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#artwork">Artwork</a>
+            <a href="#contact">Contact</a>
+            <span class="search-icon" onclick="openSearch()" aria-label="Search">🔍</span>
+        </div>
+        <input type="text" id="searchInput" placeholder="Search section..." class="search-input" onkeypress="navbarSearch(event)">
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header id="home" class="hero">
+    <div class="hero-content">
+        <h1>Hi, I'm Alex Matambo</h1>
+        <h2><span id="typing"></span></h2>
+        <p>Building smart digital systems from Malawi 🇲🇼</p>
+        <a href="https://taplink.cc/alexpmatambo" class="btn" target="_blank" rel="noopener noreferrer">Explore My Links</a>
+    </div>
+</header>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="section reveal">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-wrapper">
+        <div class="about-left">
+            <div class="image-box">
+                <img src="alex_image.jpg" alt="Alex Matambo" loading="lazy">
+            </div>
+            <h3>Alex Matambo</h3>
+            <p class="role">Web Developer • System Builder • Innovator</p>
+        </div>
+        <div class="about-right">
+            <p class="about-intro">I am a results-driven developer focused on building real-world digital systems that solve practical problems. I specialize in modern websites and smart platforms that are efficient, scalable, and impactful.</p>
+            <div class="about-cards">
+                <div class="about-card"><h4>💻 Web Development</h4><p>Responsive, modern, high-performance sites.</p></div>
+                <div class="about-card"><h4>⚙️ System Development</h4><p>Custom systems like hospital management solutions.</p></div>
+                <div class="about-card"><h4>🚀 Innovation</h4><p>Creative solutions designed to solve real challenges.</p></div>
+            </div>
+            <div class="about-mission"><p>My mission is to use technology to create meaningful impact in Malawi and globally by building systems that improve lives and empower communities.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="section reveal">
+    <h2 class="section-title">My Projects</h2>
+    <div class="projects-container">
+        <div class="project-card">
+            <img src="hospital.png" alt="Hospital Management System" loading="lazy">
+            <div class="project-content">
+                <h3>Hospital Management System</h3>
+                <p>A smart digital system for managing patients, records, and hospital operations efficiently.</p>
+                <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                <div class="project-buttons">
+                    <button class="btn-outline" onclick="openVideo('videos/video_hospital_demo.mp4')">📽️ Live Demo</button>
+                    <a href="#" class="btn-outline">🔗 Source Code</a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="portfolio.png" alt="Personal Portfolio" loading="lazy">
+            <div class="project-content">
+                <h3>Personal Portfolio</h3>
+                <p>A modern personal website designed to showcase skills, projects, and professional identity.</p>
+                <div class="tech"><span>HTML</span><span>CSS</span></div>
+                <div class="project-buttons">
+                    <button class="btn-outline" onclick="openVideo('videos/video_portfolio_demo.mp4')">🌐 View Site</button>
+                    <a href="#" class="btn-outline">💻 Code</a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="app.png" alt="Mobile Apps" loading="lazy">
+            <div class="project-content">
+                <h3>Upcoming Mobile Apps</h3>
+                <p>Innovative mobile applications currently under development, focused on solving real-world problems.</p>
+                <div class="tech"><span>Android</span><span>JavaScript</span></div>
+                <div class="project-buttons">
+                    <button class="btn-outline" onclick="openVideo('videos/video_scheduler_demo.mp4')">🚀 Coming Soon</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS & EXPERIENCE -->
+<section id="skills" class="section reveal">
+    <h2 class="section-title">Skills & Experience</h2>
+    <div class="skills-container">
+        <div class="skills-box">
+            <h3>Technical Skills</h3>
+            <div class="skill"><p>HTML</p><div class="bar"><div class="fill html"></div></div></div>
+            <div class="skill"><p>CSS</p><div class="bar"><div class="fill css"></div></div></div>
+            <div class="skill"><p>JavaScript</p><div class="bar"><div class="fill js"></div></div></div>
+            <div class="skill"><p>C language</p><div class="bar"><div class="fill c"></div></div></div>
+            <div class="skill"><p>System Development</p><div class="bar"><div class="fill system"></div></div></div>
+        </div>
+        <div class="experience-box">
+            <h3>Experience</h3>
+            <div class="exp"><h4>Web Developer</h4><p>Building modern websites and systems</p></div>
+            <div class="exp"><h4>System Builder</h4><p>Developed hospital management system</p></div>
+            <div class="exp"><h4>Innovator</h4><p>Creating solutions for real-world problems</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ARTWORK SECTION -->
+<section id="artwork" class="section reveal">
+    <h2 class="section-title">Designs & Artwork</h2>
+    <div class="artwork-container">
+        <div class="art-card"><img src="design1.png" alt="Creative Design" loading="lazy"><div class="art-overlay"><h3>Creative Design</h3></div></div>
+        <div class="art-card"><img src="design2.png" alt="UI Concept" loading="lazy"><div class="art-overlay"><h3>UI Concept</h3></div></div>
+        <div class="art-card"><img src="design3.png" alt="Brand Design" loading="lazy"><div class="art-overlay"><h3>Brand Design</h3></div></div>
+        <div class="art-card"><img src="design4.png" alt="Modern Layout" loading="lazy"><div class="art-overlay"><h3>Modern Layout</h3></div></div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="section reveal">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-container">
+        <div class="contact-info">
+            <h3>Get In Touch</h3>
+            <p>Let’s build something great together.</p>
+            <p><i class="fas fa-phone-alt"></i> +265 993 428 858</p>
+            <p><i class="fas fa-phone-alt"></i> +265 894 958 320</p>
+            <p><i class="fas fa-envelope"></i> alexmatambo078@gmail.com</p>
+            <div class="social-icons" style="margin-top:20px; justify-content:flex-start;">
+                <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+        <div class="contact-form">
+            <input type="text" id="contactName" placeholder="Your Name">
+            <input type="email" id="contactEmail" placeholder="Your Email">
+            <textarea id="contactMsg" placeholder="Your Message"></textarea>
+            <button class="btn" onclick="sendContactMessage()">Send Message</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <p class="footer-text">© 2026 Alex Matambo • Built with passion 🇲🇼</p>
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="mailto:alexmatambo078@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal">
+    <div class="modal-video-container">
+        <button class="close-video-btn" onclick="closeVideo()">✖</button>
+        <video id="demoVideo" controls autoplay playsinline>
+            <source id="videoSource" src="" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
